@@ -35,13 +35,13 @@ def user():
     print(f'nom de la machine :{name_machine} nombres de users : {numb_users}')
     return name_machine, numb_users
 
-def dernier_process():
+def last_process():
     txt=subprocess.run(['ps aux | tail -n 5'], shell=True, capture_output=True,text=True) 
     print(txt)
     return txt
 
 def adresse_ip():
-    ip =subprocess.run("hostname -I").read().split()[0]
+    ip=subprocess.run("hostname -I").read().split()[0]
     return ip 
 
 def  demarage():
@@ -57,6 +57,24 @@ def uptime():
 
 def get_cpu_usage():
     return subprocess.check_output(["ps", "-eo", "pid,%cpu"], text=True)
+
+def get_ram_usage():
+    return subprocess.check_output(["ps", "-eo", "pid,%ram"], text=True)
+
+def top3():
+    t=[get_cpu_usage()]
+    r=[get_ram_usage()]
+    top3_cpu=[]
+    top3_ram=[]
+    for i in range (2):
+        top3_cpu.append(t[i][0])
+    for j in range(2):
+        top3_ram.append(t[j][0])
+    print(f'{top3_cpu} list of top 3 cpu usage ')
+    print(f'{top3_ram} list of top 3 ram usage')
+    return top3_cpu,top3_ram
+#def analyse_fichier(fichier):
+    with open() as file:
 
 # Utilisation
 print(get_cpu_usage())
