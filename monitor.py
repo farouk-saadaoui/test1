@@ -56,10 +56,10 @@ def uptime():
     return secondes
 
 def get_cpu_usage():
-    return subprocess.check_output(["ps", "-eo", "pid,%cpu"], text=True)
+    return subprocess.check_output(["ps", "-eo", "pid,%cpu"],shell=True , text=True)
 
 def get_ram_usage():
-    return subprocess.check_output(["ps", "-eo", "pid,%ram"], text=True)
+    return subprocess.check_output(["ps", "-eo", "pid,%ram"],shell=True, text=True)
 
 def top3():
     t=[get_cpu_usage()]
